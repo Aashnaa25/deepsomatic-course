@@ -1,0 +1,7 @@
+*.bam
+*.bai
+*.fasta
+*.fai
+*.vcf.gz
+*.tbi
+*.bed

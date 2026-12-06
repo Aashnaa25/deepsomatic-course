@@ -5,3 +5,6 @@
 *.vcf.gz
 *.tbi
 *.bed
+work/
+output/
+.nextflow*

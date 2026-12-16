@@ -1,0 +1,36 @@
+# DeepSomatic quickstart pipeline
+
+Somatic mutations are mutations that develop in the DNA after fertilization
+and accumulate over time, some of which drive cancer. This project uses
+DeepSomatic (Park et al., 2024) to find somatic variants in tumor sequencing
+data, using a matched normal sample to subtract the patient's inherited
+germline variants. Real somatic variants are rare, hidden among sequencing
+noise and germline lookalikes, which makes this a needle-in-a-haystack
+problem: in this quickstart data, 2 true calls among 292 candidate sites.
+The analysis is packaged with Docker and Nextflow so that anyone, on any
+machine, can rerun it and get identical results, and the calls are validated
+against the SEQC2 consortium truth set.
+
+Built as a learning project: one paper, one pipeline, reproducible end to end.
+
+## Requirements
+
+- Docker (Docker Desktop on Mac/Windows), with ~15 GB free disk:
+  the DeepSomatic image is ~11 GB unpacked, plus ~300 MB of test data
+- Nextflow (installed here via conda: `conda install -c bioconda nextflow`)
+- git
+- Internet access for the first run (image and data downloads)
+
+Apple Silicon note: the DeepSomatic image is amd64-only. Docker Desktop's
+Rosetta emulation handles this, and `nextflow.config` already passes
+`--platform linux/amd64`, so no extra setup is needed.
+
+## How to run
+
+    git clone https://github.com/Aashnaa25/deepsomatic-course.git
+    cd deepsomatic-course
+    bash scripts/download_data.sh
+    nextflow run main.nf
+
+Results land in `results/`. Rerun on a different region:
+`nextflow run main.nf --region chr1:5,000,000-5,100,000`

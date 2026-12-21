@@ -56,3 +56,22 @@ runs:
 Verdict: 1 certified true positive, 1 unscored, 0 false positives. The same
 procedure, scaled genome-wide, is how the DeepSomatic paper computes its
 precision and recall benchmarks.
+
+## Limitations
+
+This project runs DeepSomatic on a deliberately easy case, and real clinical
+use differs in ways that matter:
+
+- Validation here leans on the SEQC2 truth set; a real patient has no truth
+  set at all, and variants outside the consortium's confident regions, like
+  one of this project's two calls, can't be judged.
+- Only a 100 kb slice of chr1 was analyzed; a whole genome means millions of
+  candidate sites, hours of compute, and far more opportunities for false
+  positives.
+- HCC1395 is a clean, high-purity cell line. Real tumor biopsies are a mix
+  of tumor and normal cells, which dilutes variant allele fractions toward
+  the noise floor, and FFPE-preserved or degraded samples add artifacts.
+- Many clinical samples have no matched normal, forcing the harder and less
+  accurate tumor-only mode.
+
+

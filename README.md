@@ -34,3 +34,25 @@ Rosetta emulation handles this, and `nextflow.config` already passes
 
 Results land in `results/`. Rerun on a different region:
 `nextflow run main.nf --region chr1:5,000,000-5,100,000`
+
+## Results and validation
+
+On the quick-start data (a 100 kb window of chromosome 1 from the HCC1395
+breast cancer cell line), DeepSomatic evaluated 292 candidate sites and
+called 2 somatic variants; the other 290 were classified as reference or
+sequencing noise. The manual Docker run and the Nextflow pipeline produced
+byte-identical calls.
+
+To check correctness rather than just reproducibility, both calls were
+compared against the SEQC2 consortium truth set, which certifies the real
+somatic mutations in this cell line from dozens of independent sequencing
+runs:
+
+- chr1:10019468 C>G: present in the truth set as high-confidence somatic
+  (63 consortium submissions agree) -> true positive
+- chr1:10089177 T>G: falls outside the truth set's confident regions, in a
+  21-base gap the consortium declined to judge -> unscored, not proven wrong
+
+Verdict: 1 certified true positive, 1 unscored, 0 false positives. The same
+procedure, scaled genome-wide, is how the DeepSomatic paper computes its
+precision and recall benchmarks.
